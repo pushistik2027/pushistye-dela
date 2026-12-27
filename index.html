@@ -67,7 +67,7 @@ nav{display:none}header .btn{margin-left:auto}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:340px;order:-1}.facts{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}}
 
-.wave{display:block;width:100%;height:clamp(32px,5vw,72px);margin:-1px 0}
+.wave{display:block;width:100%;height:clamp(32px,5vw,72px);margin:-1px 0 -3px}.wave+section,.wave+footer{position:relative;z-index:1}
 .addr{margin-top:28px;font-weight:600;color:#fff}.addr a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .offer{font:800 clamp(20px,2.2vw,26px) Unbounded,sans-serif;color:var(--orange)}
 .tag{display:inline-block;background:repeating-linear-gradient(135deg,#cf5e26 0 8px,#dd7038 8px 16px);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;line-height:1.45}
@@ -324,7 +324,17 @@ footer img{height:36px;width:auto}
 
 <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--blue2)"><path d="M0 80V50C360 -10 1080 110 1440 20v60z" fill="var(--bg)"/></svg>
 
-<section class="band" id="visit" style="background:var(--bg)">
+<section class="band" id="photos" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Такие пушистые дела</h2>
+      <div class="gnav pnav"><button type="button" class="gbtn" id="pprev" aria-label="Назад">←</button><button type="button" class="gbtn" id="pnext" aria-label="Вперёд">→</button></div>
+    </div>
+    <div class="track" id="ptrack" tabindex="0" aria-label="Фото наших гостей"><figure class="pcard"><img src="fluffy-1.jpg" alt="Мокрый довольный корги выглядывает из ванны" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-2.jpg" alt="Грумер целует корги в нос после купания" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-3.jpg" alt="Корги в ванне радостно высунул язык" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-4.jpg" alt="Грумер аккуратно стрижёт корги когти на столе" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-5.jpg" alt="Корги стоит на задних лапах, пока грумер сушит его феном" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-6.jpg" alt="Тихон стоит на груминг-столе, пока грумер стрижёт ему когти" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-7.jpg" alt="Тихон сидит в студии и улыбается" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-8.jpg" alt="Тихон даёт лапу" loading="lazy" width="720" height="960"></figure></div>
+  </div>
+</section>
+
+<section class="band" id="visit" style="background:var(--bg);padding-top:0">
   <div class="wrap">
     <div class="head"><h2>Как проходит визит</h2></div>
     <ol class="steps">
@@ -339,15 +349,7 @@ footer img{height:36px;width:auto}
   </div>
 </section>
 
-<section class="band" id="photos" style="background:var(--bg);padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <h2>Такие пушистые дела</h2>
-      <div class="gnav pnav"><button type="button" class="gbtn" id="pprev" aria-label="Назад">←</button><button type="button" class="gbtn" id="pnext" aria-label="Вперёд">→</button></div>
-    </div>
-    <div class="track" id="ptrack" tabindex="0" aria-label="Фото наших гостей"><figure class="pcard"><img src="fluffy-1.jpg" alt="Мокрый довольный корги выглядывает из ванны" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-2.jpg" alt="Грумер целует корги в нос после купания" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-3.jpg" alt="Корги в ванне радостно высунул язык" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-4.jpg" alt="Грумер аккуратно стрижёт корги когти на столе" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-5.jpg" alt="Корги стоит на задних лапах, пока грумер сушит его феном" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-6.jpg" alt="Тихон стоит на груминг-столе, пока грумер стрижёт ему когти" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-7.jpg" alt="Тихон сидит в студии и улыбается" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-8.jpg" alt="Тихон даёт лапу" loading="lazy" width="720" height="960"></figure></div>
-  </div>
-</section>
+
 
 <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 80V40Q90 0 180 40T360 40T540 40T720 40T900 40T1080 40T1260 40T1440 40V80z" fill="var(--blue2)"/></svg>
 
@@ -491,7 +493,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#rows',[...B,...M,...PUP,.
 }
 </script>
 <script>{const b=document.getElementById('burger'),m=document.getElementById('menu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');document.documentElement.style.overflow=o?'hidden':''};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})}</script>
-<script>(()=>{for(const id of ['track','ptrack']){const t=document.getElementById(id);if(!t)continue;const w=document.createElement('div');w.className='tw';t.before(w);w.append(t);
+<script>(()=>{const t=document.getElementById('ptrack');if(!t)return;const d=new Date();let x=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};for(let i=0;i<20;i++)rnd();const c=[...t.children];for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}c.forEach(e=>t.append(e))})()</script><script>(()=>{for(const id of ['track','ptrack']){const t=document.getElementById(id);if(!t)continue;const w=document.createElement('div');w.className='tw';t.before(w);w.append(t);
 const cards=[...t.children],n=cards.length;
 const mk=(c,txt,lab)=>{const b=document.createElement('button');b.type='button';b.className='chev '+c;b.setAttribute('aria-label',lab);b.innerHTML=txt.split('').map(x=>'<span>'+x+'</span>').join('');w.append(b);return b};
 const r=mk('r','›››','Вперёд'),l=mk('l','‹‹‹','Назад');
