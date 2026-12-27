@@ -211,6 +211,19 @@ footer img{height:36px;width:auto}
 .contacts{overflow:clip}
 .contacts::before{top:24px;left:-10%;width:120%}
 }
+
+/*carousel hints*/.gnav{display:none!important}.tw{position:relative}
+.chev{position:absolute;top:0;bottom:12px;z-index:3;border:0;cursor:pointer;display:flex;align-items:center;font:800 44px/1 Manrope,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(10,26,82,.5)}
+.chev.r{right:0;padding:0 14px 0 56px;background:linear-gradient(90deg,transparent,rgba(10,26,82,.88) 70%);border-radius:0 28px 28px 0}.chev.l{left:0;padding:0 56px 0 14px;background:linear-gradient(270deg,transparent,rgba(10,26,82,.88) 70%);border-radius:28px 0 0 28px}
+.chev span{display:block;animation:chw 1.4s ease-in-out infinite}.chev span:nth-child(2){animation-delay:.18s;opacity:.7}.chev span:nth-child(3){animation-delay:.36s;opacity:.4}
+.chev.l span{animation-name:chwl}.chev.l span:nth-child(1){opacity:.4}.chev.l span:nth-child(3){opacity:1}
+@keyframes chw{50%{transform:translateX(6px)}}@keyframes chwl{50%{transform:translateX(-6px)}}
+.chev[hidden]{display:none}.chev:focus-visible{outline:3px solid var(--orange);border-radius:12px}
+.prog{display:none;align-items:center;gap:12px;margin-top:14px;color:#fff;font:700 15px Manrope,sans-serif}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.prog i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--orange);transition:transform .25s}
+@media(max-width:600px){.chev{display:none!important}.prog{display:flex}}
+@media(prefers-reduced-motion:reduce){.chev span{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -478,5 +491,15 @@ addEventListener('claude:export',e=>e.detail.setRows('#rows',[...B,...M,...PUP,.
 }
 </script>
 <script>{const b=document.getElementById('burger'),m=document.getElementById('menu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');document.documentElement.style.overflow=o?'hidden':''};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})}</script>
-</body>
+<script>(()=>{for(const id of ['track','ptrack']){const t=document.getElementById(id);if(!t)continue;const w=document.createElement('div');w.className='tw';t.before(w);w.append(t);
+const cards=[...t.children],n=cards.length;
+const mk=(c,txt,lab)=>{const b=document.createElement('button');b.type='button';b.className='chev '+c;b.setAttribute('aria-label',lab);b.innerHTML=txt.split('').map(x=>'<span>'+x+'</span>').join('');w.append(b);return b};
+const r=mk('r','›››','Вперёд'),l=mk('l','‹‹‹','Назад');
+const pr=document.createElement('div');pr.className='prog';pr.innerHTML='<i><b></b></i><span></span>';w.after(pr);const bar=pr.querySelector('b'),cnt=pr.querySelector('span');bar.style.width=(100/n)+'%';
+const stepW=()=>cards[0].offsetWidth+parseFloat(getComputedStyle(t).columnGap||16);
+const go=d=>t.scrollBy({left:d*stepW(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+r.onclick=()=>go(1);l.onclick=()=>go(-1);
+const upd=()=>{w.style.setProperty('--mid',(cards[0].offsetHeight/2)+'px');const max=t.scrollWidth-t.clientWidth;const i=max<=2?0:Math.round(t.scrollLeft/stepW());const last=max<=2?n-1:Math.min(n-1,i);
+l.hidden=t.scrollLeft<4;r.hidden=t.scrollLeft>=max-4;bar.style.transform='translateX('+(last*100)+'%)';cnt.textContent=(last+1)+' / '+n+(last<n-1?' →':'')};
+t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd()}})()</script></body>
 </html>
