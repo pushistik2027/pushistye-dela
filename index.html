@@ -198,6 +198,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 footer img{height:36px;width:auto}
 /*tabs*/#svc .svc,.steps li{--tc:var(--card);--th:42px;background:var(--tc);border-radius:0 24px 24px 24px;position:relative;margin-top:var(--th);box-shadow:none;padding-top:16px}.steps li{display:flex;flex-direction:column}.steps li::before{order:2;margin-top:12px}.steps li h3{order:1}.steps li p{order:3}#svc .svc h3,.steps li h3{align-self:flex-start;width:fit-content;max-width:calc(100% - 8px);position:relative;margin:calc(-16px - var(--th)) 0 0 -24px;padding:13px 16px 0 24px;line-height:1.2;min-height:calc(var(--th) + 4px);box-sizing:border-box;background:linear-gradient(var(--tc),var(--tc)) top/100% var(--th) no-repeat;border-radius:20px 20px 0 0}#svc .svc h3::after,.steps li h3::after{content:"";position:absolute;right:-20px;top:calc(var(--th) - 20px);width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--tc) 20px)}.grid#svc{row-gap:56px}.steps{row-gap:56px}/*menu*/.burger{margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;display:grid;place-content:center;gap:6px;cursor:pointer;position:relative;z-index:7}.burger span{display:block;width:28px;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}.burger:hover{background:rgba(255,255,255,.08)}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 .menu{position:fixed;top:72px;right:max(5vw,16px);z-index:6;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#a2cce5;color:#0a1a52;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.menu[hidden]{display:none}.menu .mlinks{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}.menu .mlinks a{font:600 17px/1.3 Manrope,sans-serif;color:#0a1a52;text-decoration:none;padding:8px 12px;border-radius:12px;width:100%;text-align:center}.menu .mlinks a:hover{background:rgba(255,255,255,.45)}.menu .mcta{margin-left:0;min-height:48px;padding:0 28px;font:600 17px Manrope,sans-serif;width:100%;justify-content:center}.menu .mmark{display:none}header{z-index:8}
+
+/*mobile*/@media(max-width:600px){
+.faq summary{font:700 15px Manrope,sans-serif;padding:16px 40px 16px 0}
+.faq summary::after{width:28px;height:28px;font-size:18px}
+.steps{row-gap:12px}
+.steps li{margin-top:0;border-radius:24px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:16px 18px}
+.steps li::before{order:0;margin:0;width:36px;height:36px;font-size:15px}
+.steps li h3{order:1;margin:0;padding:0;background:none;width:auto;max-width:none;min-height:0;border-radius:0}
+.steps li h3::after{display:none}
+.steps li p{order:2;grid-column:1/-1;margin-top:10px}
+.contacts{overflow:clip}
+.contacts::before{top:24px;left:-10%;width:120%}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
