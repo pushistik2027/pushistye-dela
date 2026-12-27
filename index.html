@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="color-scheme" content="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская пушистых дел</title>
+<meta name="claude:search" content="Одностраничный сайт груминг-студии для собак и кошек на Петроградской стороне Санкт-Петербурга. Посетитель смотрит услуги, ищет свою породу в прайсе и находит контакты для записи. Тёмно-синие, голубые и терракотовые цвета, логотип с собакой в облаке, крупный округлый шрифт. Сайт-визитка, лендинг салона.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--navy:#0e2a7e;--blue2:#0f2470;--peach:#a2cce5;--orange:#cf5e26;--beige:#d9d2cc;--rose:#cf5e26;
+--bg:#0a1a52;--ink:#f3efec;--soft:#cfd6f5;
+--card:#13286f;--line:#24398a;--band:#13286f;
+--hero:#06113a}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.4vw,46px);font-weight:800}
+h3{font-size:18px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.peach{background:var(--orange);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{border-color:currentColor;color:inherit;background:none}
+.btn.off{background:#c9ced9;color:#6b7387;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,.tab:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.ph{background:repeating-linear-gradient(135deg,#ffe58a 0 8px,#ffd95c 8px 16px);color:#0e2a7e;border-radius:6px;padding:1px 8px;font-weight:700;white-space:nowrap}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+header img{height:56px;width:auto}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+header .btn{min-height:44px;padding:0 18px}
+nav{display:none}header .btn{margin-left:auto}
+@media(max-width:420px){header img{height:44px}header .btn{padding:0 14px;font-size:15px}}
+
+/* hero */
+.hero{background:var(--blue2);color:#fff;position:relative;overflow:hidden;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,54px);font-weight:800}.hero .eyebrow{font-size:clamp(15px,1.4vw,17px);font-weight:600;color:#cfd6f5;margin-bottom:14px;letter-spacing:.02em}.hero h1 .hl{color:#fbb08a}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);margin:20px 0 28px;max-width:34em;color:#e4e9fb}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.facts div{background:rgba(255,255,255,.08);border-radius:22px;padding:16px}
+.facts b{display:block;font:600 17px Unbounded,sans-serif;color:var(--peach);margin-bottom:4px}
+.facts span{font-size:14px;color:#d6ddf7}
+.art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.art svg.cloud{position:absolute;inset:0;width:100%;height:100%}
+.art img{position:absolute;left:19%;top:20%;width:62%}.art.art-dog{aspect-ratio:760/900;max-width:480px}.art.art-dog img{position:static;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent 100%);mask-image:linear-gradient(#000 78%,transparent 100%)}@media(max-width:820px){.art.art-dog{max-width:280px}}
+.bub{position:absolute;border-radius:50%;background:#fff;opacity:.9}
+.hero .curve{position:absolute;left:0;right:0;bottom:-1px;height:clamp(30px,5vw,70px);width:100%;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:340px;order:-1}.facts{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+
+.wave{display:block;width:100%;height:clamp(32px,5vw,72px);margin:-1px 0}
+.addr{margin-top:28px;font-weight:600;color:#fff}.addr a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.offer{font:800 clamp(20px,2.2vw,26px) Unbounded,sans-serif;color:var(--orange)}
+.tag{display:inline-block;background:repeating-linear-gradient(135deg,#cf5e26 0 8px,#dd7038 8px 16px);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;line-height:1.45}
+.about{display:block}.about h2{margin-bottom:16px}
+.about>div>p{font-size:17px;max-width:40em}.about>div>p+p{margin-top:16px}
+
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+@media(max-width:480px){.grid.two{grid-template-columns:1fr}}
+.gal{background:var(--blue2);color:#fff}
+
+.gnav{display:flex;gap:10px}
+.gbtn{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:700 20px Manrope,sans-serif;cursor:pointer}
+.gbtn:hover{background:#fff;color:var(--navy)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.track:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.gcard{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:#fff;color:var(--navy);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.gimg{aspect-ratio:4/3;background:#a2cce5;display:grid;place-items:center;position:relative}
+.gimg img{width:38%;opacity:.9}
+.gimg .ph{position:absolute;left:14px;top:14px}
+.gbody{padding:22px 24px 26px}
+.gbody h3{margin-bottom:10px}
+.gbody h4{font:700 15px Manrope,sans-serif;margin:16px 0 4px;color:var(--orange)}
+.gbody p{font-size:15px;color:#3b4f93}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+.dk{color:#fff}.dk .head p,.dk .note{color:#d6ddf7}.dk .head a{color:#fff}
+.dk .tab{border-color:#fff;color:#fff}.dk .tab[aria-selected=true]{background:#fff;color:var(--navy)}
+.dk .svc,.dk .steps li{color:var(--ink)}
+.hero,.gal,.contacts,.dk.run,#prices{background-image:radial-gradient(ellipse 70% 60% at 85% 50%,rgba(255,255,255,.09),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 40%,rgba(14,42,126,.35),transparent 70%)}
+.dk .tblw{color:var(--ink)}
+.run .svc{background:var(--navy);color:#fff;box-shadow:none}.run .svc p{color:#c9d3f3}
+.soon{grid-column:1/-1;background:repeating-linear-gradient(135deg,#cf5e26 0 8px,#dd7038 8px 16px);color:#fff;border-radius:20px;padding:14px 20px;font-weight:700}
+.gbody p.soon{color:#fff;margin-bottom:10px;padding:10px 14px;border-radius:14px}
+td.soonrow{font-weight:700;color:var(--orange)}
+.faqh{margin:clamp(48px,6vw,80px) 0 24px}
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{background:var(--card);border-radius:28px;padding:4px 24px}
+.faq summary{cursor:pointer;list-style:none;font:600 17px Unbounded,Manrope,sans-serif;line-height:1.3;padding:18px 40px 18px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:700 20px Manrope,sans-serif}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:8px}
+.faq p{padding:0 0 20px;color:var(--soft);max-width:68ch;font-size:15px}
+.gimg img.gph{width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.1);transform-origin:50% 100%}
+.gimg{overflow:hidden}
+.gimg img.gph.gs{transform:none}
+.pcard{flex:0 0 min(280px,72vw);scroll-snap-align:start;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:#a2cce5}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.promo{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 32px));padding:12px 44px 12px 12px;border-radius:22px;background:var(--orange);color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(3,10,40,.45);transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+.promo.show{transform:none;opacity:1;pointer-events:auto}
+.promo img{width:52px;height:auto;flex:none}
+.promo b{display:block;font:800 15px Unbounded,sans-serif;line-height:1.2}
+.promo span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.promo-x{position:fixed;z-index:51;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;display:none}
+.promo.show+.promo-x{display:block}
+@media(max-width:600px){.promo{left:16px;right:16px;bottom:14px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.promo{transition:none}}
+/* strip */
+.strip{background:var(--band);color:var(--navy)}
+.strip ul{list-style:none;margin:0;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:600 clamp(15px,1.6vw,19px) Unbounded,sans-serif}
+.strip li{display:flex;align-items:center;gap:10px}
+.strip img{width:30px;height:auto}
+
+/* services */
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:28px}
+.head:has(.gnav){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.head p{max-width:36em;color:var(--soft);font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--navy);background:none;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+.tab{border-color:var(--peach)}.tab[aria-selected=true]{background:var(--peach);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.svc{background:var(--card);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line)}
+.svc p{font-size:15px;color:var(--soft);flex:1}
+.svc .price{font-weight:700;font-size:16px}
+
+
+/* breeds */
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search input{flex:1 1 280px;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Manrope,sans-serif;padding:0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.tblw{overflow:auto;background:var(--card);border-radius:24px;padding:0;max-height:min(75vh,720px);overscroll-behavior:contain}
+.tblw th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:inset 0 -2px 0 var(--line)}
+.tblw th:first-child,.tblw td:first-child{position:sticky;left:0;background:var(--card);padding-left:18px;box-shadow:1px 0 0 var(--line)}
+.tblw td:first-child{z-index:1}.tblw th:first-child{z-index:3;box-shadow:inset 0 -2px 0 var(--line),1px 0 0 var(--line)}
+.tblw th:last-child,.tblw td:last-child{padding-right:18px}
+@media(max-width:600px){.tblw{max-height:none;padding:0 18px}.tblw th,.tblw td:first-child{position:static;box-shadow:none;padding-left:0}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;padding:12px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:13px}
+.more{margin-top:14px;text-align:center}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft)}.stack td:first-child{padding-inline-start:0;font-weight:700}.stack td:first-child::before{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border-radius:28px;padding:24px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;font:800 18px Unbounded,sans-serif;margin-bottom:14px}
+.steps p{font-size:15px;color:var(--soft);margin-top:8px}
+.steps{padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* contacts */
+.contacts{background:var(--blue2);color:#fff;position:relative;overflow-x:clip;overflow-y:visible}
+.contacts::before{content:"";position:absolute;left:2%;top:-155px;width:min(980px,100vw);aspect-ratio:900/717;background:url(mark-line-white.png) center/contain no-repeat;opacity:.1;transform:rotate(10deg);pointer-events:none}
+.contacts .wrap{position:relative}
+.contacts .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.contacts dl{margin:24px 0 0;display:grid;gap:18px}
+.contacts dt{font-size:17px;color:#b9c4ee}
+.contacts dd{margin:2px 0 0;font:600 17px Unbounded,sans-serif;line-height:1.4}
+.contacts dd a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.book{background:var(--peach);color:var(--navy);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.book h3{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.book p{margin:12px 0 22px;font-size:17px}
+.book .acts{display:flex;flex-wrap:wrap;gap:10px}
+.book{background:var(--orange);color:#fff}
+.book .btn.navy{background:#fff;color:var(--orange)}.book .btn.navy:hover{background:var(--navy);color:#fff}
+.book .btn.ghost{color:#fff;border-color:#fff}.book .btn.ghost:hover{background:#fff;color:var(--orange)}
+.book .btn.off{background:rgba(255,255,255,.22);color:rgba(255,255,255,.75)}
+@media(max-width:820px){.contacts .wrap{grid-template-columns:1fr}}
+footer{background:#06113a;color:#b9c4ee;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px max(5vw,16px);max-width:none}
+footer img{height:36px;width:auto}
+/*tabs*/#svc .svc,.steps li{--tc:var(--card);--th:42px;background:var(--tc);border-radius:0 24px 24px 24px;position:relative;margin-top:var(--th);box-shadow:none;padding-top:16px}.steps li{display:flex;flex-direction:column}.steps li::before{order:2;margin-top:12px}.steps li h3{order:1}.steps li p{order:3}#svc .svc h3,.steps li h3{align-self:flex-start;width:fit-content;max-width:calc(100% - 8px);position:relative;margin:calc(-16px - var(--th)) 0 0 -24px;padding:13px 16px 0 24px;line-height:1.2;min-height:calc(var(--th) + 4px);box-sizing:border-box;background:linear-gradient(var(--tc),var(--tc)) top/100% var(--th) no-repeat;border-radius:20px 20px 0 0}#svc .svc h3::after,.steps li h3::after{content:"";position:absolute;right:-20px;top:calc(var(--th) - 20px);width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--tc) 20px)}.grid#svc{row-gap:56px}.steps{row-gap:56px}/*menu*/.burger{margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;display:grid;place-content:center;gap:6px;cursor:pointer;position:relative;z-index:7}.burger span{display:block;width:28px;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}.burger:hover{background:rgba(255,255,255,.08)}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu{position:fixed;top:72px;right:max(5vw,16px);z-index:6;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#a2cce5;color:#0a1a52;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.menu[hidden]{display:none}.menu .mlinks{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}.menu .mlinks a{font:600 17px/1.3 Manrope,sans-serif;color:#0a1a52;text-decoration:none;padding:8px 12px;border-radius:12px;width:100%;text-align:center}.menu .mlinks a:hover{background:rgba(255,255,255,.45)}.menu .mcta{margin-left:0;min-height:48px;padding:0 28px;font:600 17px Manrope,sans-serif;width:100%;justify-content:center}.menu .mmark{display:none}header{z-index:8}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="Мастерская пушистых дел, наверх"><img src="logo-white.png" alt="Мастерская пушистых дел"></a>
+    <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <div class="mlinks"><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#faq">Вопросы и ответы</a><a href="#photos">Фото</a><a href="#offers">Специальные предложения</a><a href="#contacts">Контакты</a></div>
+    <a class="btn peach mcta" href="#contacts">Записаться</a>
+    <img class="mmark" src="mark-line-white.png" alt="">
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Груминг-студия на Петроградской стороне</p>
+      <h1>Берём на себя всю грязную работу, а вам остаются <span class="hl">пушистые дела</span></h1>
+      <p class="lead">Купаем, стрижём и вычёсываем собак и кошек, чтобы питомцам было комфортно, а вам красиво.</p>
+      <div class="acts">
+        <a class="btn peach" href="#contacts">Записать питомца</a>
+        <a class="btn ghost" href="#prices">Найти свою породу</a>
+      </div>
+      <p class="addr"><a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9F%D0%B8%D0%BE%D0%BD%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2050" target="_blank" rel="noopener">ул. Пионерская, 50 · Петроградская сторона, Санкт-Петербург</a></p>
+    </div>
+    <div class="art art-dog">
+      <img src="hero-dog-portrait.webp" alt="Наш пёс Хум" width="760" height="900">
+    </div>
+  </div>
+</section>
+
+<section class="band dk run" id="about" style="background:var(--blue2)">
+  <div class="wrap about">
+    <h2>О нас</h2>
+    <div>
+      <p>«Мастерская пушистых дел» началась дома. У нас всегда было много собак, и мы хорошо знаем, сколько сил уходит на уход за ними: вычесать линяющую шубу, отмыть лапы после прогулки, подстричь когти тому, кто совсем не хочет их отдавать. Однажды мы поняли, что хотим делать это не только для своих, и открыли студию на Петроградской стороне.</p>
+      <p>Мы за бережный груминг. Не торопим питомца и работаем на профессиональной косметике Iv San Bernard®, ReQual и Hyponic. В студии есть всё, чтобы принять собаку любого размера: большая ванна с подъёмом, озоновая ванна с гидромассажем, профессиональный стол и мощный фен.</p>
+      <p>Стрижём только по стандартам породы, не красим шерсть и не навязываем услуг, которые питомцу не нужны.</p>
+      <p>Мы запомним характер вашего питомца, чтобы в следующий раз знать, как его порадовать.</p>
+      <p>Уход за питомцем — это ежедневный труд, и он не всегда простой. Мы готовы разделить его с вами.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--blue2)"><path d="M0 80V20C300 90 700 70 1000 30S1300 10 1440 40v40z" fill="var(--bg)"/></svg>
+
+<section class="band" id="services" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Услуги</h2>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="grid" id="svc" role="tabpanel"></div>
+    <p class="note">Указана минимальная цена.</p>
+  </div>
+</section>
+
+
+
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 80V40C200 0 420 0 640 30S1100 80 1440 30v50z" fill="var(--blue2)"/></svg>
+
+<section class="band gal" id="main">
+  <div class="wrap">
+    <div class="head">
+      <h2>Подробнее об услугах</h2>
+      <div class="gnav"><button type="button" class="gbtn" id="gprev" aria-label="Назад">←</button><button type="button" class="gbtn" id="gnext" aria-label="Вперёд">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Карточки услуг"><article class="gcard"><div class="gimg"><img class="gph" src="art3-dalmatian.jpg" alt="Щенок далматинца и рука с мягкой щёткой"></div><div class="gbody"><h3>Первый груминг щенка</h3><span class="tag">от 3 200 ₽</span><h4>Почему это важно</h4><p>Первые визиты к грумеру определяют, как собака будет относиться к уходу всю жизнь. Щенок, которому было спокойно, вырастает в собаку, которая не боится ванны, фена и стола.</p><h4>Как проходит</h4><p>Даём осмотреться и познакомиться с грумером. Мягко купаем щенячьим шампунем, приучаем к звуку фена, к столу и к расчёске, стрижём коготки и делаем гигиену. Не торопимся и делаем паузы, если малыш устал.</p></div></article><article class="gcard"><div class="gimg"><img class="gph gs" src="art3-corgi-duck.jpg" alt="Корги с резиновой уточкой на голове"></div><div class="gbody"><h3>Гигиенический комплекс</h3><span class="tag">от 3 200 ₽</span><h4>Почему это важно</h4><p>Чистая шерсть, аккуратные когти и чистые уши нужны питомцу постоянно, а не только в дни полной стрижки. Отросшие когти мешают ходить, а в грязных ушах легко начинается воспаление.</p><h4>Как проходит</h4><p>Моем в три этапа: очищающий шампунь, шампунь по типу шерсти, маска или кондиционер. Затем сушим феном, стрижём когти, чистим уши и глаза. Если для породы предусмотрена гигиеническая стрижка, делаем и её.</p></div></article><article class="gcard"><div class="gimg"><img class="gph" src="art3-husky.jpg" alt="Хаски рядом с щёткой, полной вычесанного подшёрстка"></div><div class="gbody"><h3>Экспресс-линька</h3><span class="tag">от 3 800 ₽</span><h4>Почему это важно</h4><p>В сезон линьки отмерший подшёрсток застревает в шерсти: кожа хуже дышит, появляются колтуны, а шерсть остаётся по всему дому.</p><h4>Как проходит</h4><p>Вычёсываем шерсть до мытья, моем в три этапа: очищающим шампунем, шампунем для линьки и маской для линьки, сушим феном и вычёсываем ещё раз. Стрижём когти и чистим уши: вся гигиена тоже входит.</p></div></article><article class="gcard"><div class="gimg"><img class="gph" src="art3-poodle.jpg" alt="Пудель и рука грумера с ножницами"></div><div class="gbody"><h3>Стрижка по породе</h3><span class="tag">от 4 500 ₽</span><h4>Почему это важно</h4><p>Правильная стрижка держит форму дольше, шерсть меньше путается, а питомцу комфортнее в любую погоду.</p><h4>Как проходит</h4><p>Перед записью обсуждаем с вами в переписке, какую стрижку хотите и можно ли её сделать вашему питомцу. В день визита делаем гигиенический комплекс и стрижку, о которой договорились.</p></div></article><article class="gcard"><div class="gimg"><img class="gph" src="art3-mainecoon.jpg" alt="Мейн-кун и рука с расчёской"></div><div class="gbody"><h3>Гигиенический комплекс для кошек</h3><p class="soon">Кошечек принимаем с февраля. Предварительная запись уже открыта.</p><h4>Почему это важно</h4><p>Длинношёрстным и пожилым кошкам трудно справляться с шерстью самим. Колтуны тянут кожу, а проглоченная при вылизывании шерсть вредит желудку.</p><h4>Как проходит</h4><p>Работаем спокойно и без спешки: купаем, сушим, вычёсываем, стрижём когти и чистим уши.</p></div></article></div>
+  </div>
+</section>
+
+
+<section class="band dk" id="prices" style="background:var(--blue2)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Цены по породам</h2>
+      <p>Найдите свою породу. Если её нет в списке или у вас метис, ориентируйтесь на вес и длину шерсти: такие цены в разделе «Метисы».</p>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Например, шпиц или корги" aria-label="Поиск породы" autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="soon" id="catsoon" hidden style="margin-bottom:18px">Кошечек принимаем с февраля. Предварительная запись уже открыта.</div>
+    <div class="tblw">
+      <table class="stack">
+        <thead><tr><th>Порода</th><th>Вес / шерсть</th><th>Гигиена</th><th>Экспресс-линька</th><th>Стрижка / тримминг</th><th>Купание</th><th>Сухой вычес</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="more"><button class="btn navy" id="more" type="button">Показать все породы</button></div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--blue2)"><path d="M0 80V50C360 -10 1080 110 1440 20v60z" fill="var(--bg)"/></svg>
+
+<section class="band" id="visit" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="head"><h2>Как проходит визит</h2></div>
+    <ol class="steps">
+      <li><h3>Запись</h3><p>Позвоните или напишите нам. Уточним породу, вес и ваши пожелания, ответим на все вопросы и подберём удобное время.</p></li>
+      <li><h3>Знакомство</h3><p>Наш грумер осмотрит шерсть и кожу, обсудит с вами предстоящую процедуру и подскажет, что нужно именно вашему питомцу.</p></li>
+      <li><h3>Груминг</h3><p>Купание, сушка, стрижка, гигиена — всё, как вы выберете. Для щенков есть отдельный мягкий первый груминг.</p></li>
+      <li><h3>Пора домой</h3><p>Расскажем, как ухаживать за шерстью между визитами и когда лучше прийти снова.</p></li>
+    </ol>
+
+    <h2 class="faqh" id="faq">Вопросы и ответы</h2>
+    <div class="faq"><details><summary>Как подготовить питомца к визиту?</summary><p>Погуляйте с собакой перед приходом на груминг и покормите её за 2–3 часа до начала процедуры. Можно взять с собой любимое лакомство, с ним будет спокойнее. Если есть колтуны, раздражения на коже или питомец недавно болел, расскажите об этом при записи.</p></details><details><summary>Сколько длится груминг?</summary><p>Обычно от 1 до 2 часов. Время зависит от размера питомца, длины и состояния шерсти и выбранной услуги. Большой собаке может понадобиться чуть больше времени. Точнее подскажем при записи.</p></details><details><summary>Мой питомец боится. Что будет, если он занервничает?</summary><p>Мы не торопимся: даём осмотреться, привыкнуть к столу и звуку фена, делаем паузы. Если видим, что питомцу совсем тяжело, остановимся и вместе с вами решим, как лучше закончить уход, например в следующий визит.</p></details><details><summary>С какого возраста можно к грумеру?</summary><p>Щенков ждём после всех прививок и карантина. Первый визит лучше не откладывать: чем раньше малыш познакомится с купанием и феном, тем спокойнее будет относиться к уходу во взрослом возрасте. Для этого есть услуга «Первый груминг щенка».</p></details><details><summary>Что делать, если у питомца колтуны?</summary><p>Небольшие колтуны мы аккуратно разбираем вручную. Если шерсть сбилась в сплошной войлок, бережнее и безболезненнее для питомца её состричь. Такое решение всегда обсуждаем с вами заранее.</p></details><details><summary>Как часто нужно приходить?</summary><p>Большинству собак полный уход нужен раз в 4–8 недель, а гигиена и стрижка когтей чаще. Грумер подскажет, какой график подходит вашей породе и шерсти.</p></details><details><summary>Чем вы моете питомцев?</summary><p>Работаем на профессиональной косметике Iv San Bernard®, ReQual и Hyponic. Она бережная, и по нашему опыту кожа и шерсть собак переносят её лучше всего: аллергические реакции на неё у наших гостей большая редкость. Моем в три этапа: сначала очищающий шампунь, затем шампунь по типу шерсти, в конце маска или кондиционер, как вы попросите.</p></details><details><summary>Вы принимаете кошек?</summary><p>Кошечек принимаем с февраля. Предварительная запись уже открыта.</p></details></div>
+  </div>
+</section>
+
+<section class="band" id="photos" style="background:var(--bg);padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Такие пушистые дела</h2>
+      <div class="gnav pnav"><button type="button" class="gbtn" id="pprev" aria-label="Назад">←</button><button type="button" class="gbtn" id="pnext" aria-label="Вперёд">→</button></div>
+    </div>
+    <div class="track" id="ptrack" tabindex="0" aria-label="Фото наших гостей"><figure class="pcard"><img src="fluffy-1.jpg" alt="Мокрый довольный корги выглядывает из ванны" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-2.jpg" alt="Грумер целует корги в нос после купания" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-3.jpg" alt="Корги в ванне радостно высунул язык" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-4.jpg" alt="Грумер аккуратно стрижёт корги когти на столе" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-5.jpg" alt="Корги стоит на задних лапах, пока грумер сушит его феном" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-6.jpg" alt="Тихон стоит на груминг-столе, пока грумер стрижёт ему когти" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-7.jpg" alt="Тихон сидит в студии и улыбается" loading="lazy" width="720" height="960"></figure><figure class="pcard"><img src="fluffy-8.jpg" alt="Тихон даёт лапу" loading="lazy" width="720" height="960"></figure></div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 80V40Q90 0 180 40T360 40T540 40T720 40T900 40T1080 40T1260 40T1440 40V80z" fill="var(--blue2)"/></svg>
+
+<section class="band dk run" id="offers" style="background:var(--blue2)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Специальные предложения</h2>
+    </div>
+    <div class="grid"><article class="svc"><h3>Кэшбэк с каждого визита</h3><div class="offer"><span class="tag">5%</span></div><p>Возвращаем 5% с каждого посещения бонусами. Списывайте их каждый раз или копите и оплачивайте до 50% стоимости услуги.</p></article><article class="svc"><h3>Первый груминг щенка</h3><div class="offer"><span class="tag">10%</span></div><p>Двойной кэшбэк, 10% бонусами за самый первый груминг вашего малыша. Действует только на первую процедуру.</p></article><article class="svc"><h3>Второй питомец</h3><div class="offer"><span class="tag">скидка 5%</span></div><p>Приводите двух питомцев в один день, и на уход за вторым скидка 5%.</p></article><article class="svc"><h3>Приведите друга</h3><div class="offer"><span class="tag">по 300 ₽</span></div><p>Приводите друга, и вы оба получите по 300 ₽ бонусами.</p></article></div>
+  </div>
+</section>
+
+
+<section class="contacts band" id="contacts">
+  <div class="wrap">
+    <div>
+      <h2>Контакты</h2>
+      <dl>
+        <div><dt>Адрес</dt><dd>Санкт-Петербург, ул. Пионерская, 50<br><a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9F%D0%B8%D0%BE%D0%BD%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2050" style="font:600 15px Manrope,sans-serif;color:#fff">Открыть на карте</a></dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+79219122111">+7 921 912-21-11</a></dd></div>
+        <div><dt>Часы работы</dt><dd>По предварительной записи (открытие в январе)</dd></div>
+        <div><dt>Мы в соцсетях</dt></div>
+      </dl>
+    </div>
+    <div class="book">
+      <h3>Записать питомца</h3>
+      <p>Онлайн-запись откроется вместе со студией. А пока позвоните или напишите нам, и мы подберём время.</p>
+      <div class="acts">
+        <a class="btn navy" href="tel:+79219122111">Позвонить</a>
+        <a class="btn ghost" href="https://t.me/pushistiedela" target="_blank" rel="noopener">Написать в Telegram</a>
+        <span class="btn off" aria-disabled="true">Написать в Max скоро</span>
+        <a class="btn ghost" href="https://wa.me/79219122111" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <span class="btn off" aria-disabled="true">Онлайн-запись скоро</span>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--blue2)"><path d="M0 80V50C320 10 560 10 800 40S1240 70 1440 30v50z" fill="#06113a"/></svg>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-white.png" alt="Мастерская пушистых дел">
+    <span>Груминг-студия · Санкт-Петербург, ул. Пионерская, 50</span>
+  </div>
+</footer>
+<a class="promo" id="promo" href="#offers" aria-label="Посмотреть акции и скидки"><img src="mark-line-white.png" alt=""><div><b>Акции и скидки</b><span>Кэшбэк 5% с каждого визита →</span></div></a><button type="button" class="promo-x" id="promox" aria-label="Закрыть">×</button>
+
+
+<script>
+{
+const P='<span class="ph">от … ₽</span>';
+const R=n=>'от\u00a0'+n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const X=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const GIANT=new Set(['Акита-ину, американская акита|более 40 кг','Алабай|все','Аляскинский маламут|более 40 кг','Бернский зенненхунд|все','Бордоский дог, бульмастиф, бурбуль, аргентинский дог|до 60 кг','Бордоский дог, бульмастиф, бурбуль, аргентинский дог|более 60 кг']);
+const isG=(n,w)=>GIANT.has(n+'|'+w)||/более 40/.test(w);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+const S={
+ 'Собаки':[
+  ['Купание','Мытьё шампунем и кондиционером, сушка феном. Без вычёсывания шерсти',2600],
+  ['Гигиенический комплекс','Купание в три этапа, сушка, стрижка когтей, чистка ушей, чистка глаз. Плюс гигиеническая стрижка, если она предусмотрена для породы',3200],
+  ['Экспресс-линька','Гигиенический комплекс плюс двойной вычёс, до и после мытья. Моем в три этапа: очищающий шампунь, шампунь для линьки и маска для линьки',3800],
+  ['Сухой вычес','Без купания: выдуваем подшёрсток компрессором и вычёсываем. Так шерсть вычёсывается намного лучше, чем просто щёткой. Цена зависит от породы',1700],
+  ['Комплексная стрижка по породе','Гигиенический комплекс плюс стрижка по породе. Какую стрижку сделать, обсудим в переписке перед записью',4500],
+  ['Тримминг','Гигиенический комплекс плюс тримминг (бережное и безболезненное выщипывание отмершей шерсти у жесткошерстных пород)',4500]],
+ 'Щенки до 6 месяцев':[
+  ['Первый груминг щенка','Знакомство с салоном, мягкое купание, сушка, стрижка когтей, гигиена, приучение к фену, столу и вычёсыванию',3200],
+  ['Купание щенка','Мытьё щенячьим шампунем, сушка',2600]],
+ 'Кошки':[
+  ['Гигиенический комплекс для кошек','Купание, сушка, вычёсывание, стрижка когтей, чистка ушей','по предварительному согласованию'],
+  ['Экспресс-линька для кошек','Гигиенический комплекс плюс экспресс-линька: купание в три этапа, маска и двойной вычёс. Стрижка когтей и чистка ушей тоже входят','по предварительному согласованию']],
+ 'Отдельные услуги':[
+  ['Стрижка когтей','Стрижка и подпиливание когтей','мелкие породы 500 ₽<br>средние 600 ₽<br>крупные 700 ₽<br>очень крупные 800 ₽'],
+  ['Чистка ушей','Очистка ушных раковин лосьоном','400 ₽'],
+  ['Удаление шерсти из ушей','Аккуратное выщипывание волосков из ушей. Уши лучше вентилируются и меньше болят. Нужно не всем, зависит от породы','500 ₽'],
+  ['Уход за лапами','Мытьё лап, стрижка когтей, увлажнение подушечек бальзамом. Вместе с окантовкой лап получаются чистые и красивые лапки','мелкие породы 1 000 ₽<br>средние 1 200 ₽<br>крупные 1 400 ₽<br>очень крупные 1 600 ₽'],
+  ['Окантовка лап','Аккуратно подстригаем шерсть по контуру лап, как у спаниелей и шпицев','1 000 ₽'],
+  ['Уход за носом','Увлажнение мочки носа бальзамом','400 ₽'],
+  ['Распутывание колтунов','Разбор колтунов вручную, оплата за 30 минут','1 500 ₽'],
+  ['Бритьё по ветеринарным показаниям','Полное бритьё при сплошных колтунах или проблемах с кожей','цена зависит от веса собаки']],
+ 'SPA и дополнения':[
+  ['Озоновая ванна','Вода, насыщенная пузырьками озона, мягко массирует кожу и помогает глубже промыть шерсть. Рекомендуем собакам с проблемами кожи. Можно добавить к любому комплексу',1000],
+  ['Маска по типу шерсти','Добавим к гигиеническому комплексу маску, подобранную под тип шерсти вашего питомца']]
+};
+const SOON='<div class="soon">Кошечек принимаем с февраля. Предварительная запись уже открыта.</div>';
+const tabs=document.getElementById('tabs'),svc=document.getElementById('svc');
+const names=Object.keys(S);
+tabs.innerHTML=names.map((n,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i?'false':'true'}">${n}</button>`).join('');
+const show=i=>{
+  tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  svc.innerHTML=(names[i]==='Кошки'?SOON:'')+S[names[i]].map(([t,d,v])=>`<article class="svc"><h3>${t}</h3><p>${d}</p><div class="price">${typeof v==='string'||v>1?`<span class="tag">${typeof v==='string'?v:R(v)}</span>`:P}</div></article>`).join('');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.id.slice(1))});
+show(0);
+
+const B=[["Австралийская овчарка (аусси)", "все", [5300, 6000, null, 4400, 3300]], ["Австралийский хилер", "все", [4000, 4600, null, 3200, 2000]], ["Акита-ину, американская акита", "до 40 кг", [5300, 6000, null, 4400, 3300]], ["Акита-ину, американская акита", "более 40 кг", [7000, 7700, null, 6000, 5000]], ["Алабай", "все", [6500, 7200, null, 5500, 5000]], ["Аляскинский маламут", "до 40 кг", [5300, 6000, null, 4400, 3300]], ["Аляскинский маламут", "более 40 кг", [7000, 7700, null, 6000, 5000]], ["Американский булли, питбультерьер, американский бульдог", "все", [4000, 4600, null, 3200, 2000]], ["Американский кокер-спаниель", "все", [4500, null, 6000, 3700, 2700]], ["Английский бульдог", "все", [4000, 4600, null, 3200, 2000]], ["Английский и русский кокер-спаниель, спрингер-спаниель", "все", [4500, 5100, 6000, 3700, 2700]], ["Афганская борзая", "все", [5300, null, 7500, 4400, 3300]], ["Аффенпинчер, брюссельский и бельгийский гриффон", "все", [3200, null, 4500, 2600, 1700]], ["Басенджи, азавак", "все", [3200, 3800, null, 2600, 1700]], ["Бассет-хаунд, бигль", "все", [4000, 4600, null, 3200, 2000]], ["Бедлингтон-терьер", "все", [3700, null, 5000, 3100, 2200]], ["Бельгийская и голландская овчарка", "короткая шерсть", [4800, 5500, null, 3900, 2000]], ["Бельгийская и голландская овчарка", "длинная шерсть", [5300, 6000, null, 4400, 3300]], ["Бельгийская и голландская овчарка", "жёсткая шерсть", [4800, null, 7000, 3900, 2000]], ["Бернский зенненхунд", "все", [7000, 7700, null, 6000, 5000]], ["Бишон фризе, бишпу (пушон), котон де тулеар", "до 5 кг", [3700, null, 5000, 3100, 2200]], ["Бишон фризе, бишпу (пушон), котон де тулеар", "более 5 кг", [3700, null, 5000, 3100, 2200]], ["Бладхаунд", "все", [4800, 5500, null, 3900, 2000]], ["Бобтейл, бриар", "все", [5300, null, 7500, 4400, 3300]], ["Бордер-колли", "до 25 кг", [4500, 5100, null, 3700, 2700]], ["Бордер-колли", "более 25 кг", [5300, 6000, null, 4400, 3300]], ["Бордоский дог, бульмастиф, бурбуль, аргентинский дог", "до 60 кг", [6500, 7200, null, 5500, 2500]], ["Бордоский дог, бульмастиф, бурбуль, аргентинский дог", "более 60 кг", [6500, 7200, null, 5500, 2500]], ["Бретонский бассет", "все", [4000, null, 5500, 3200, 2000]], ["Бультерьер", "мини", [4000, 4600, null, 3200, 2000]], ["Бультерьер", "стандарт", [4800, 5500, null, 3900, 2000]], ["Веймаранер, венгерская выжла, доберман, боксёр, босерон, далматин", "все", [4800, 5500, null, 3900, 2000]], ["Вельш-корги пемброк", "все", [4500, 5100, null, 3700, 2700]], ["Вельштерьер", "все", [4000, null, 5500, 3200, 2000]], ["Голден ретривер", "все", [5300, 6000, 7500, 4400, 3300]], ["Джек-рассел-терьер", "все", [3200, 3800, null, 2600, 1700]], ["Йоркширский терьер, бивер-йорк", "все", [3700, null, 5000, 3100, 2200]], ["Кавалер-кинг-чарльз-спаниель, папильон", "все", [3700, null, 5000, 3100, 2200]], ["Китайская хохлатая", "все", [3200, null, 4500, 2600, 1700]], ["Лабрадор", "все", [4800, 5500, null, 3900, 2000]], ["Мальтийская болонка", "все", [3700, null, 5000, 3100, 2200]], ["Мальтипу, кокапу", "до 5 кг", [3700, null, 5000, 3100, 2200]], ["Мальтипу, кокапу", "более 5 кг", [3700, null, 5000, 3100, 2200]], ["Миттельшнауцер", "все", [4000, null, 5500, 3200, 2000]], ["Немецкая овчарка, белая швейцарская овчарка", "все", [5300, 6000, null, 4400, 3300]], ["Пудель большой (королевский)", "все", [5300, null, 7500, 4400, 3300]], ["Пудель той и малый", "все", [3700, null, 5000, 3100, 2200]], ["Самоед", "все", [5300, 6000, null, 4400, 3300]], ["Сиба-ину", "все", [3700, 4300, null, 3100, 2200]], ["Сибирский хаски", "все", [5300, 6000, null, 4400, 3300]], ["Такса", "все", [3200, 3800, null, 2600, 1700]], ["Французский бульдог, бостон-терьер, мопс", "обычный", [3200, 3800, null, 2600, 1700]], ["Французский бульдог, бостон-терьер, мопс", "флаффи", [3700, 4300, null, 3100, 2200]], ["Чихуахуа", "все", [3200, 3800, null, 2600, 1700]], ["Шарпей", "все", [4000, 4600, null, 3200, 2000]], ["Ши-тцу, пекинес", "все", [3700, null, 5000, 3100, 2200]], ["Шпиц (померанский, немецкий малый)", "все", [3700, 4300, 5000, 3100, 2200]]];
+const MP=[[3200, 3800, 4500, 2600, 1700], [3200, 3800, 4500, 2600, 1700], [4000, 4600, 5500, 3200, 2000], [4800, 5500, 7000, 3900, 2000], [5200, 5900, 7400, 4300, 2400], [6500, 7200, 8500, 5500, 2500], [3700, 4300, 5000, 3100, 2200], [3700, 4300, 5000, 3100, 2200], [4500, 5100, 6000, 3700, 2700], [5300, 6000, 7500, 4400, 3300], [5700, 6400, 7900, 4800, 3700], [7000, 7700, 9000, 6000, 5000]];
+const M=[];let mi=0;
+for(const w of ['Короткошерстные','Длинношерстные'])for(const k of ['до 5 кг','5–10 кг','10–20 кг','20–30 кг','30–40 кг','более 40 кг'])M.push(['Метисы: '+w.toLowerCase(),k,MP[mi++]]);
+const PUP=[['Щенок до 6 месяцев','до 5 кг',[3200,null,4500,2600,null]],['Щенок до 6 месяцев','5–10 кг',[3200,null,4500,2600,null]],['Щенок до 6 месяцев','10–20 кг',[4000,null,5500,3200,null]],['Щенок до 6 месяцев','более 20 кг',[4800,null,7000,3900,null]]];
+const CAT=[['Кошка короткошерстная','до 5 кг','по предварительному согласованию'],['Кошка короткошерстная','более 5 кг','по предварительному согласованию'],['Кошка длинношерстная','до 5 кг','по предварительному согласованию'],['Кошка длинношерстная','более 5 кг','по предварительному согласованию'],['Мейн-кун','все','по предварительному согласованию']];
+const groups={'Все породы':B,'Метисы':M,'Щенки':PUP,'Кошки':CAT};
+let g='Все породы',all=false;
+const chips=document.getElementById('chips'),rows=document.getElementById('rows'),q=document.getElementById('q'),more=document.getElementById('more');
+chips.innerHTML=Object.keys(groups).map(k=>`<button type="button" data-g="${k}">${k}</button>`).join('');
+const paint=()=>{
+  chips.querySelectorAll('button').forEach(b=>{const on=b.dataset.g===g;b.style.background=on?'var(--navy)':'';b.style.color=on?'#fff':'';b.setAttribute('aria-pressed',on)});
+  const t=q.value.trim().toLowerCase();
+  let list=t?[...B,...M,...PUP,...CAT].filter(r=>r[0].toLowerCase().includes(t)):groups[g];
+  const cut=!t&&!all&&list.length>10;
+  more.parentElement.style.display=cut?'':'none';
+  if(cut)list=list.slice(0,10);
+  document.getElementById('catsoon').hidden=!(g==='Кошки'&&!t);
+  rows.innerHTML=(list.length?list.map(([n,w,v])=>`<tr><td>${esc(n)}</td><td class="n">${esc(w)}</td>${Array.isArray(v)?v.map(x=>`<td class="n">${x?(isG(n,w)?R(x):X(x)):'—'}</td>`).join(''):`<td class="n" colspan="5" data-l="Цена">${typeof v==='string'?v:'комплекс '+R(v)}</td>`}</tr>`).join('')
+   :`<tr><td colspan="7">Такой породы пока нет в списке. Напишите нам, и мы назовём цену.</td></tr>`);
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;q.value='';all=false;paint()}});
+q.addEventListener('input',paint);
+more.addEventListener('click',()=>{all=true;paint()});
+paint();
+const track=document.getElementById('track');
+const step=d=>{const c=track.querySelector('.gcard');track.scrollBy({left:d*(c.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('gprev').addEventListener('click',()=>step(-1));
+document.getElementById('gnext').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const ptrack=document.getElementById('ptrack');
+const pstep=d=>{const c=ptrack.querySelector('.pcard');ptrack.scrollBy({left:d*(c.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('pprev').addEventListener('click',()=>pstep(-1));
+document.getElementById('pnext').addEventListener('click',()=>pstep(1));
+ptrack.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();pstep(-1)}});
+(()=>{const p=document.getElementById('promo'),x=document.getElementById('promox');let closed=false,onSvc=false,onOff=false;
+const place=()=>{const r=p.getBoundingClientRect();x.style.left=(r.right-38)+'px';x.style.top=(r.top+(r.height-30)/2)+'px'};
+const upd=()=>{const v=!closed&&onSvc&&!onOff;p.classList.toggle('show',v);if(v)place()};
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.target.id==='offers')onOff=e.isIntersecting;else onSvc=e.isIntersecting});upd()},{threshold:0.05}).observe(document.getElementById('offers'));
+const io=new IntersectionObserver(es=>{onSvc=es.some(e=>e.isIntersecting)||[...document.querySelectorAll('#main,#prices,#visit .steps')].some(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});upd()},{threshold:0});
+document.querySelectorAll('#main,#prices,#visit .steps').forEach(el=>io.observe(el));
+addEventListener('resize',()=>{if(p.classList.contains('show'))place()});
+x.addEventListener('click',()=>{closed=true;upd()});p.addEventListener('click',()=>{closed=true;setTimeout(upd,50)});})();
+addEventListener('claude:export',e=>e.detail.setRows('#rows',[...B,...M,...PUP,...CAT].map(([n,w])=>({'Порода':n,'Вес / шерсть':w}))));
+}
+</script>
+<script>{const b=document.getElementById('burger'),m=document.getElementById('menu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');document.documentElement.style.overflow=o?'hidden':''};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})}</script>
+</body>
+</html>
