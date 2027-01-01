@@ -209,7 +209,7 @@ footer img{height:36px;width:auto}
 .steps li h3::after{display:none}
 .steps li p{order:2;grid-column:1/-1;margin-top:10px}
 .contacts{overflow:clip}
-.contacts::before{top:24px;left:-10%;width:120%}
+.contacts::before{top:90px;left:-4%;width:108%}
 }
 
 /*carousel hints*/.gnav{display:none!important}.tw{position:relative}
@@ -224,7 +224,7 @@ footer img{height:36px;width:auto}
 .prog i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--orange);transition:transform .25s}
 @media(max-width:600px){.chev{display:none!important}.prog{display:flex}}
 @media(prefers-reduced-motion:reduce){.chev span{animation:none}}
-</style>
+.contacts{overflow:clip;z-index:2}.contacts::before{top:50%;left:2%;width:min(620px,58vw);transform:translateY(-50%) rotate(10deg)}@media(max-width:600px){.contacts::before{top:90px;left:4%;width:92%;transform:rotate(10deg)}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
