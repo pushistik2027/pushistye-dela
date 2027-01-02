@@ -224,7 +224,18 @@ footer img{height:36px;width:auto}
 .prog i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--orange);transition:transform .25s}
 @media(max-width:600px){.chev{display:none!important}.prog{display:flex}}
 @media(prefers-reduced-motion:reduce){.chev span{animation:none}}
-.contacts{z-index:2}@media(max-width:600px){.contacts::before{top:90px;left:4%;width:92%}}.svc .fn{margin-top:10px;font-size:14px;font-weight:700;color:var(--orange)}</style>
+.contacts{z-index:2}@media(max-width:600px){.contacts::before{top:90px;left:4%;width:92%}}.svc .fn{margin-top:10px;font-size:14px;font-weight:700;color:var(--orange)}
+/*gift*/.gift .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.gcards{position:relative;aspect-ratio:10/8.6}
+.gcards img{position:absolute;width:80%;height:auto;border-radius:4.5%/6.3%;box-shadow:0 18px 40px rgba(3,10,40,.45)}
+.gcards .gb{right:0;bottom:3%;transform:rotate(4deg)}.gcards .gf{left:0;top:3%;transform:rotate(-4deg)}
+.gift .glead{margin-top:16px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:var(--peach);font-weight:700}
+.gift ul{list-style:none;margin:22px 0;padding:0;display:grid;gap:12px;font-size:17px;line-height:1.5}
+.gift li{position:relative;padding-left:32px}
+.gift li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--peach);box-shadow:inset 4px 4px 0 -1px rgba(255,255,255,.75)}
+.gift .btn{margin-top:22px}
+@media(max-width:820px){.gift .wrap{grid-template-columns:1fr}.gcards{max-width:560px}}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -235,7 +246,7 @@ footer img{height:36px;width:auto}
     <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
   <div class="menu" id="menu" hidden>
-    <div class="mlinks"><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#faq">Вопросы и ответы</a><a href="#photos">Фото</a><a href="#offers">Специальные предложения</a><a href="#contacts">Контакты</a></div>
+    <div class="mlinks"><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#faq">Вопросы и ответы</a><a href="#photos">Фото</a><a href="#gift">Подарочные сертификаты</a><a href="#offers">Специальные предложения</a><a href="#contacts">Контакты</a></div>
     <a class="btn peach mcta" href="#contacts">Записаться</a>
     <img class="mmark" src="mark-line-white.png" alt="">
   </div>
@@ -350,6 +361,23 @@ footer img{height:36px;width:auto}
 </section>
 
 
+
+<section class="band gift" id="gift" style="background:var(--bg);padding-top:0">
+  <div class="wrap">
+    <div class="gcards"><img class="gb" src="sertifikat-back.webp" alt="Оборот сертификата: как им воспользоваться, контакты и QR-код" loading="lazy" width="1200" height="851"><img class="gf" src="sertifikat-front.webp" alt="Голубой подарочный сертификат с псом Хумом в пенной шапке" loading="lazy" width="1200" height="851"></div>
+    <div>
+      <h2>Подарочные сертификаты</h2>
+      <p class="glead">Порадуйте друга, у которого дома живёт кто-то пушистый</p>
+      <ul>
+        <li>На любую сумму или на услугу, которую выберете вы</li>
+        <li>Действует год со дня покупки</li>
+        <li>Если услуга дороже, разницу можно доплатить. Если дешевле, остаток дождётся следующего визита</li>
+      </ul>
+      <p>Оформляем сертификаты в студии на Пионерской, 50. Напишите или позвоните, и мы всё подготовим к вашему приходу.</p>
+      <a class="btn peach" href="#contacts">Подарить сертификат</a>
+    </div>
+  </div>
+</section>
 
 <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 80V40Q90 0 180 40T360 40T540 40T720 40T900 40T1080 40T1260 40T1440 40V80z" fill="var(--blue2)"/></svg>
 
