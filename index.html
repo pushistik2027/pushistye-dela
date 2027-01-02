@@ -325,7 +325,7 @@ footer img{height:36px;width:auto}
     <div class="soon" id="catsoon" hidden style="margin-bottom:18px">Кошечек принимаем с февраля. Предварительная запись уже открыта.</div>
     <div class="tblw">
       <table class="stack">
-        <thead><tr><th>Порода</th><th>Вес / шерсть</th><th>Гигиена</th><th>Экспресс-линька</th><th>Стрижка / тримминг</th><th>Купание</th><th>Сухой вычес</th></tr></thead>
+        <thead><tr><th>Порода</th><th>Гигиена</th><th>Экспресс-линька</th><th>Стрижка / тримминг</th><th>Купание</th><th>Сухой вычес</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -489,16 +489,17 @@ const groups={'Все породы':B,'Метисы':M,'Щенки':PUP,'Кош�
 let g='Все породы',all=false;
 const chips=document.getElementById('chips'),rows=document.getElementById('rows'),q=document.getElementById('q'),more=document.getElementById('more');
 chips.innerHTML=Object.keys(groups).map(k=>`<button type="button" data-g="${k}">${k}</button>`).join('');
+const nm=(n,w)=>w&&w!=='все'?n+' ('+w.replace(/(\d) кг/,'$1\u00a0кг')+')':n;
 const paint=()=>{
   chips.querySelectorAll('button').forEach(b=>{const on=b.dataset.g===g;b.style.background=on?'var(--navy)':'';b.style.color=on?'#fff':'';b.setAttribute('aria-pressed',on)});
   const t=q.value.trim().toLowerCase();
   let list=t?[...B,...M,...PUP,...CAT].filter(r=>r[0].toLowerCase().includes(t)):groups[g];
-  const cut=!t&&!all&&list.length>10;
+  const cut=!t&&!all&&g!=='Метисы'&&list.length>10;
   more.parentElement.style.display=cut?'':'none';
   if(cut)list=list.slice(0,10);
   document.getElementById('catsoon').hidden=!(g==='Кошки'&&!t);
-  rows.innerHTML=(list.length?list.map(([n,w,v])=>`<tr><td>${esc(n)}</td><td class="n">${esc(w)}</td>${Array.isArray(v)?v.map(x=>`<td class="n">${x?(isG(n,w)?R(x):X(x)):'—'}</td>`).join(''):`<td class="n" colspan="5" data-l="Цена">${typeof v==='string'?v:'комплекс '+R(v)}</td>`}</tr>`).join('')
-   :`<tr><td colspan="7">Такой породы пока нет в списке. Напишите нам, и мы назовём цену.</td></tr>`);
+  rows.innerHTML=(list.length?list.map(([n,w,v])=>`<tr><td>${esc(nm(n,w))}</td>${Array.isArray(v)?v.map(x=>`<td class="n">${x?(isG(n,w)?R(x):X(x)):'—'}</td>`).join(''):`<td class="n" colspan="5" data-l="Цена">${typeof v==='string'?v:'комплекс '+R(v)}</td>`}</tr>`).join('')
+   :`<tr><td colspan="6">Такой породы пока нет в списке. Напишите нам, и мы назовём цену.</td></tr>`);
 };
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;q.value='';all=false;paint()}});
 q.addEventListener('input',paint);
@@ -519,7 +520,7 @@ const place=()=>{const r=p.getBoundingClientRect();x.style.left=(r.right-38)+'px
 const upd=()=>{const a=ab.getBoundingClientRect(),c=ct.getBoundingClientRect();const v=!closed&&(a.top+a.height/2)<innerHeight&&c.top>innerHeight*0.6;p.classList.toggle('show',v);if(v)place()};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
 x.addEventListener('click',()=>{closed=true;upd()});p.addEventListener('click',e=>{closed=true;upd();const m=document.getElementById('main'),t=document.getElementById('track');if(m&&t){e.preventDefault();m.scrollIntoView({behavior:'smooth'});setTimeout(()=>{const c=document.getElementById('ammo');t.scrollTo({left:c.offsetLeft-t.firstElementChild.offsetLeft,behavior:'smooth'})},400)}});upd()})();
-addEventListener('claude:export',e=>e.detail.setRows('#rows',[...B,...M,...PUP,...CAT].map(([n,w])=>({'Порода':n,'Вес / шерсть':w}))));
+addEventListener('claude:export',e=>e.detail.setRows('#rows',[...B,...M,...PUP,...CAT].map(([n,w])=>({'Порода':nm(n,w)}))));
 }
 </script>
 <script>{const b=document.getElementById('burger'),m=document.getElementById('menu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');document.documentElement.style.overflow=o?'hidden':''};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})}</script>
